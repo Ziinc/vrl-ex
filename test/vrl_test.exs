@@ -160,10 +160,10 @@ defmodule VRLTest do
   end
 
   describe "run/3 :timeout" do
-    # ~100M loop iterations: runs far longer than any timeout below.
+    # 10^12 loop iterations: never finishes within any timeout below, on any machine.
     @slow ~S"""
     r = range!(0, 10000)
-    for_each(r) -> |_i, _v| { for_each(r) -> |_j, _w| { 1 } }
+    for_each(r) -> |_i, _v| { for_each(r) -> |_j, _w| { for_each(r) -> |_k, _x| { 1 } } }
     """
 
     test "interrupts programs exceeding the timeout" do
